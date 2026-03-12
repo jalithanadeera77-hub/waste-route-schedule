@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>කසළ කළමනාකරණ — මාර්ග සූචිය</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap');
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+:root {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface2: #f7f8fa;
+  --surface3: #eef0f4;
+  --red: #cc0008;
+  --red2: #e8000d;
+  --green: #059669;
+  --gold: #d97706;
+  --blue: #2563eb;
+  --text: var(--surface);
+  --muted: rgba(17,24,39,0.55);
+  --border: rgba(17,24,39,0.1);
+  --red-glow: rgba(204,0,8,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Sans Sinhala', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ══════════════════════ TOP NAV ══════════════════════ */
+.topnav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 58px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-brand .logo {
+  width: 36px; height: 36px;
+  background: var(--red);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 0 16px rgba(204,0,8,0.3);
+}
+.nav-brand .brand-text .org { font-size: 9px; color: var(--red); font-weight:700; letter-spacing:2px; text-transform:uppercase; display:block; }
+.nav-brand .brand-text .title { font-family:'Oswald',sans-serif; font-size:15px; font-weight:600; color:var(--text); letter-spacing:1px; }
+
+.nav-tabs { display:flex; gap:4px; }
+.nav-tab {
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 12px; font-weight:700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  color: var(--muted);
+  background: transparent;
+}
+.nav-tab.active {
+  background: var(--red-glow);
+  border-color: rgba(204,0,8,0.2);
+  color: var(--red2);
+}
+.nav-tab:hover:not(.active) {
+  background: rgba(0,0,0,0.04);
+  color: var(--text);
+}
+
+.nav-right { display:flex; align-items:center; gap:10px; }
+.today-badge {
+  font-size:11px; color:var(--muted);
+  background: rgba(0,0,0,0.04);
+  border:1px solid var(--border);
+  border-radius:20px; padding:4px 12px;
+}
+.admin-btn {
+  padding:6px 14px;
+  background: var(--red);
+  color:#fff; border:none; border-radius:8px;
+  font-size:11px; font-weight:700;
+  cursor:pointer; font-family:inherit;
+  box-shadow:0 0 12px rgba(204,0,8,0.2);
+  transition: opacity 0.2s;
+}
+.admin-btn:hover { opacity:0.85; }
+
+/* ══════════════════════ PAGES ══════════════════════ */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ══════════════════════ PUBLIC PAGE ══════════════════════ */
+.pub-hero {
+  background: linear-gradient(135deg, #fff 0%, #f7f8fa 100%);
+  padding: 32px 24px 24px;
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow:hidden;
+}
+.pub-hero::after {
+  content:'';
+  position:absolute; right:-60px; top:-60px;
+  width:300px; height:300px; border-radius:50%;
+  background: radial-gradient(circle, rgba(204,0,8,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:20px; }
+.hero-title h2 { font-family:'Oswald',sans-serif; font-size:22px; font-weight:700; color:var(--text); letter-spacing:1px; }
+.hero-title p { font-size:12px; color:var(--muted); margin-top:4px; }
+.stats-row { display:flex; gap:10px; flex-wrap:wrap; }
+.stat-box {
+  background: var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px; padding:12px 18px;
+  text-align:center; min-width:90px;
+}
+.stat-box .snum { font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; color:var(--red); }
+.stat-box .slabel { font-size:10px; color:var(--muted); margin-top:2px; }
+
+/* filters */
+.filters {
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+  padding: 16px 24px;
+  background: var(--surface);
+  border-bottom:1px solid var(--border);
+  position:sticky; top:58px; z-index:90;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.filter-label { font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-right:4px; }
+.filter-btn {
+  padding:5px 14px; border-radius:20px;
+  font-size:11px; font-weight:700;
+  cursor:pointer; border:1px solid var(--border);
+  background:transparent; color:var(--muted);
+  font-family:inherit; transition:all 0.18s;
+}
+.filter-btn.active {
+  background: var(--red-glow);
+  border-color: rgba(204,0,8,0.25);
+  color: var(--red2);
+}
+.filter-btn:hover:not(.active) { background:rgba(0,0,0,0.04); color:var(--text); }
+
+.search-box {
+  margin-left:auto;
+  display:flex; align-items:center; gap:8px;
+  background: var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px; padding:6px 12px;
+}
+.search-box input {
+  background:transparent; border:none; outline:none;
+  color:var(--text); font-size:12px; font-family:inherit;
+  width:180px;
+}
+.search-box input::placeholder { color:var(--muted); }
+.search-box .si { font-size:14px; color:var(--muted); }
+
+/* vehicle grid */
+.vehicles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+/* vehicle card */
+.vcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.2s;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.vcard:hover {
+  border-color: rgba(204,0,8,0.3);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 0 0 1px rgba(204,0,8,0.1);
+  transform: translateY(-2px);
+}
+.vcard-head {
+  background: linear-gradient(135deg, #f7f8fa, #fff);
+  padding: 14px 16px;
+  display:flex; align-items:center; gap:12px;
+  border-bottom:1px solid var(--border);
+}
+.vcard-icon {
+  width:44px; height:44px; flex-shrink:0;
+  background: var(--red);
+  border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  box-shadow: 0 0 16px rgba(204,0,8,0.25);
+}
+.vcard-id { font-family:'Oswald',sans-serif; font-size:20px; font-weight:700; color:var(--text); letter-spacing:2px; }
+.vcard-type { font-size:10px; color:var(--muted); margin-top:1px; }
+.vcard-status { margin-left:auto; }
+.status-dot {
+  display:flex; align-items:center; gap:5px;
+  font-size:10px; font-weight:700;
+}
+.sdot { width:7px; height:7px; border-radius:50%; }
+.sdot.active { background:#10b981; box-shadow:0 0 6px #10b981; }
+
+.vcard-staff {
+  padding: 10px 16px;
+  display:flex; flex-wrap:wrap; gap:5px;
+  border-bottom:1px solid var(--border);
+}
+.staff-tag {
+  display:flex; align-items:center; gap:5px;
+  background: #f3f4f6;
+  border:1px solid #e5e7eb;
+  border-radius:20px; padding:3px 10px;
+  font-size:10px; color: #374151; font-weight:500;
+}
+.staff-tag .sr { color:var(--red); font-weight:800; }
+
+.vcard-schedule { padding:10px 16px 14px; }
+.today-route {
+  background: #fff5f5;
+  border: 1px solid #fca5a5;
+  border-left: 3px solid #cc0008;
+  border-radius:10px; padding:10px 12px;
+  margin-bottom:8px;
+}
+.tr-label { font-size:9px; font-weight:800; color:#cc0008; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+.tr-text { font-size:12px; color:#1f2937; line-height:1.65; font-weight:500; }
+
+.view-all-btn {
+  width:100%; padding:8px;
+  background: #f9fafb;
+  border:1px solid #e5e7eb;
+  border-radius:8px;
+  color:#6b7280; font-size:11px; font-weight:700;
+  cursor:pointer; font-family:inherit;
+  transition: all 0.18s;
+}
+.view-all-btn:hover { background:#fff0f0; border-color:#fca5a5; color:#cc0008; }
+
+/* ══════════════════════ MODAL ══════════════════════ */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:200;
+  background:rgba(0,0,0,0.6); backdrop-filter:blur(6px);
+  justify-content:center; align-items:flex-start;
+  padding:20px 16px; overflow-y:auto;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  width:100%; max-width:560px;
+  background:var(--surface);
+  border:1px solid rgba(204,0,8,0.15);
+  border-radius:20px; overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.05);
+  margin-top:10px;
+}
+.modal-head {
+  background:linear-gradient(135deg, #f7f8fa, #fff);
+  padding:20px 22px;
+  display:flex; align-items:center; gap:14px;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.modal-head::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--red), #ff6b70, var(--red));
+}
+.modal-icon {
+  width:52px; height:52px; flex-shrink:0;
+  background:var(--red); border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:26px; box-shadow:0 0 20px rgba(204,0,8,0.3);
+}
+.modal-plate { font-family:'Oswald',sans-serif; font-size:26px; font-weight:700; color:var(--text); letter-spacing:3px; }
+.modal-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+.modal-close {
+  margin-left:auto;
+  width:34px; height:34px;
+  background:rgba(0,0,0,0.04);
+  border:1px solid var(--border);
+  border-radius:8px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; color:var(--muted);
+  transition:all 0.18s;
+}
+.modal-close:hover { background:var(--red-glow); color:var(--red2); border-color:rgba(204,0,8,0.2); }
+
+.modal-body { padding:18px 22px; }
+.modal-staff-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;
+}
+.mstaff {
+  display:flex; align-items:center; gap:8px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius:10px; padding:8px 11px;
+}
+.mstaff.driver { border-color:#fca5a5; background:#fff5f5; }
+.mstaff-ico { width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:14px; }
+.mstaff-ico.d { background:#fee2e2; }
+.mstaff-ico.w { background:#f3f4f6; }
+.mstaff-role { font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:1px; }
+.mstaff-role.dr { color:#cc0008; }
+.mstaff-role.wk { color:#6b7280; }
+.mstaff-name { font-size:11px; font-weight:700; color:#111827; }
+
+.modal-sec-title {
+  font-family:'Oswald',sans-serif; font-size:11px; font-weight:600;
+  color:var(--red); letter-spacing:2px; text-transform:uppercase;
+  display:flex; align-items:center; gap:8px; margin-bottom:10px;
+}
+.modal-sec-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,rgba(204,0,8,0.2),transparent); }
+
+.modal-days { display:flex; flex-direction:column; gap:10px; }
+
+.mday {
+  border-radius:14px;
+  border: 1px solid #e2e6ed;
+  overflow:hidden;
+  background:#fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.mday-head {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 14px;
+  background: linear-gradient(90deg, #f4f6f9, #fafbfc);
+  border-bottom: 1px solid #e2e6ed;
+}
+
+.mday-num {
+  font-family:'Oswald',sans-serif; font-size:15px; font-weight:700;
+  color: #cc0008;
+  width:28px; flex-shrink:0;
+  text-align:center;
+}
+
+.mday-name {
+  font-size:13px; font-weight:800;
+  color: #111827;
+  flex:1; letter-spacing:0.2px;
+}
+
+.wpill {
+  font-size:9px; font-weight:800; border-radius:20px; padding:3px 10px;
+  font-family:'Oswald',sans-serif; letter-spacing:0.8px; text-transform:uppercase;
+}
+.wpill.d {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+.wpill.nd {
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  color: #854d0e;
+}
+
+.mday-body { padding:12px 14px; display:flex; flex-direction:column; gap:9px; }
+
+.mrnd { display:flex; gap:10px; align-items:flex-start; }
+
+.mrbadge {
+  flex-shrink:0;
+  font-family:'Oswald',sans-serif; font-size:9px; font-weight:700;
+  letter-spacing:0.8px; border-radius:6px; padding:4px 8px; margin-top:1px;
+  white-space:nowrap; text-transform:uppercase;
+}
+.mrbadge.r1 {
+  color: #fff;
+  background: #cc0008;
+  border: none;
+}
+.mrbadge.r2 {
+  color: #374151;
+  background: #e5e7eb;
+  border: 1px solid #d1d5db;
+}
+
+.mrtxt {
+  font-size:12.5px;
+  color: #1f2937;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* Sunday special */
+.mday.sun {
+  border-color: #fde68a;
+  background: #fffbeb;
+  box-shadow: 0 1px 4px rgba(217,119,6,0.1);
+}
+.mday.sun .mday-head {
+  background: linear-gradient(90deg, #fef3c7, #fffbeb);
+  border-bottom-color: #fde68a;
+}
+.mday.sun .mday-num { color: #b45309; }
+.mday.sun .mday-name { color: #92400e; }
+.mday.sun .mrtxt { color: #78350f; font-style:italic; }
+
+.modal-dl-btn {
+  width:100%; margin-top:14px; padding:12px;
+  background:linear-gradient(135deg,#c0000a,var(--red));
+  color:#fff; border:none; border-radius:10px;
+  font-size:13px; font-weight:700; font-family:inherit;
+  cursor:pointer; box-shadow:0 6px 20px rgba(204,0,8,0.25);
+  transition:opacity 0.2s;
+}
+.modal-dl-btn:hover { opacity:0.88; }
+.modal-dl-btn:disabled { opacity:0.45; cursor:wait; }
+
+.modal-note {
+  margin-top:12px; padding:10px 13px;
+  background:rgba(204,0,8,0.04); border:1px solid rgba(232,0,13,0.15);
+  border-left:3px solid var(--red); border-radius:8px;
+  font-size:10.5px; color:rgba(17,24,39,0.55); line-height:1.7;
+}
+
+/* ══════════════════════ ADMIN PAGE ══════════════════════ */
+.admin-login {
+  max-width:420px; margin:60px auto; padding:0 20px;
+}
+.admin-login .acard {
+  background:var(--surface);
+  border:1px solid rgba(204,0,8,0.15);
+  border-radius:20px; overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+.acard-head {
+  background:linear-gradient(135deg, #f7f8fa, #fff);
+  padding:28px 28px 22px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.acard-head::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--red); }
+.acard-head .aico { font-size:36px; margin-bottom:10px; }
+.acard-head h3 { font-family:'Oswald',sans-serif; font-size:20px; font-weight:700; color:var(--text); letter-spacing:1px; }
+.acard-head p { font-size:11px; color:var(--muted); margin-top:4px; }
+.acard-body { padding:24px 28px; }
+.field { margin-bottom:14px; }
+.field label { display:block; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+.field input {
+  width:100%; padding:10px 14px;
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:10px; color:var(--text); font-size:13px; font-family:inherit;
+  outline:none; transition:border-color 0.2s;
+}
+.field input:focus { border-color:rgba(204,0,8,0.3); }
+.login-btn {
+  width:100%; padding:12px;
+  background:linear-gradient(135deg,#c0000a,var(--red));
+  color:#fff; border:none; border-radius:10px;
+  font-size:14px; font-weight:700; font-family:inherit;
+  cursor:pointer; margin-top:6px;
+  box-shadow:0 6px 20px rgba(204,0,8,0.25);
+  transition:opacity 0.2s;
+}
+.login-btn:hover { opacity:0.88; }
+.login-err { color:#ff6b70; font-size:11px; margin-top:8px; display:none; }
+
+/* admin dashboard */
+.admin-dash { display:none; }
+.admin-dash.open { display:block; }
+.admin-topbar {
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:14px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.admin-topbar h3 { font-family:'Oswald',sans-serif; font-size:16px; font-weight:600; color:var(--text); letter-spacing:1px; }
+.logout-btn {
+  padding:6px 14px; background:rgba(232,0,13,0.1);
+  border:1px solid rgba(232,0,13,0.25); border-radius:8px;
+  color:var(--red); font-size:11px; font-weight:700;
+  cursor:pointer; font-family:inherit; transition:all 0.18s;
+}
+.logout-btn:hover { background:rgba(232,0,13,0.2); }
+
+.admin-content { padding:20px 24px; }
+.admin-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+.admin-stat {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px; padding:16px 20px;
+  display:flex; align-items:center; gap:14px;
+}
+.ast-icon { font-size:28px; }
+.ast-num { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:var(--red); }
+.ast-label { font-size:11px; color:var(--muted); margin-top:2px; }
+
+.admin-vehicles { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+.av-head {
+  padding:14px 18px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.av-head h4 { font-family:'Oswald',sans-serif; font-size:13px; font-weight:600; color:var(--text); letter-spacing:1px; }
+.add-vehicle-btn {
+  padding:6px 14px; background:var(--red);
+  border:none; border-radius:8px;
+  color:#fff; font-size:11px; font-weight:700;
+  cursor:pointer; font-family:inherit;
+  box-shadow:0 0 10px rgba(204,0,8,0.2);
+  transition:opacity 0.2s;
+}
+.add-vehicle-btn:hover { opacity:0.85; }
+
+.av-table { width:100%; border-collapse:collapse; }
+.av-table th {
+  padding:10px 16px; text-align:left;
+  font-size:10px; font-weight:700; color:var(--red);
+  text-transform:uppercase; letter-spacing:1px;
+  background:rgba(204,0,8,0.04);
+  border-bottom:1px solid var(--border);
+}
+.av-table td {
+  padding:11px 16px; border-bottom:1px solid rgba(0,0,0,0.04);
+  font-size:12px; color:var(--text);
+}
+.av-table tr:last-child td { border-bottom:none; }
+.av-table tr:hover td { background:rgba(0,0,0,0.02); }
+.av-plate { font-family:'Oswald',sans-serif; font-size:14px; font-weight:700; color:var(--red); letter-spacing:2px; }
+.av-actions { display:flex; gap:6px; }
+.av-btn {
+  padding:4px 10px; border-radius:6px;
+  font-size:10px; font-weight:700; cursor:pointer;
+  font-family:inherit; border:1px solid; transition:all 0.18s;
+}
+.av-btn.edit { background:rgba(59,130,246,0.1); border-color:rgba(59,130,246,0.25); color:#60a5fa; }
+.av-btn.edit:hover { background:rgba(59,130,246,0.2); }
+.av-btn.del { background:rgba(232,0,13,0.1); border-color:rgba(232,0,13,0.25); color:#ff6b70; }
+.av-btn.del:hover { background:rgba(232,0,13,0.2); }
+.av-btn.view { background:rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.25); color:#047857; }
+.av-btn.view:hover { background:rgba(16,185,129,0.2); }
+
+/* add vehicle modal */
+.add-modal-overlay {
+  display:none; position:fixed; inset:0; z-index:300;
+  background:rgba(0,0,0,0.65); backdrop-filter:blur(8px);
+  justify-content:center; align-items:center; padding:20px;
+}
+.add-modal-overlay.open { display:flex; }
+.add-modal {
+  width:100%; max-width:480px;
+  background:var(--surface); border:1px solid rgba(204,0,8,0.15);
+  border-radius:20px; overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,0.65);
+}
+.am-head {
+  background:linear-gradient(135deg, #f7f8fa, #fff);
+  padding:18px 22px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  position:relative;
+}
+.am-head::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--red); }
+.am-head h4 { font-family:'Oswald',sans-serif; font-size:16px; font-weight:700; color:var(--text); letter-spacing:1px; }
+.am-close {
+  width:30px; height:30px; background:rgba(0,0,0,0.04);
+  border:1px solid var(--border); border-radius:7px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:16px; color:var(--muted); transition:all 0.18s;
+}
+.am-close:hover { background:var(--red-glow); color:var(--red2); border-color:rgba(204,0,8,0.2); }
+.am-body { padding:20px 22px; max-height:70vh; overflow-y:auto; }
+.am-body .field input, .am-body .field select, .am-body .field textarea {
+  width:100%; padding:9px 13px;
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:9px; color:var(--text); font-size:12px; font-family:inherit;
+  outline:none; transition:border-color 0.2s; resize:none;
+}
+.am-body .field input:focus, .am-body .field select:focus, .am-body .field textarea:focus { border-color:rgba(204,0,8,0.3); }
+.am-body .field select option { background:var(--surface2); }
+.am-save-btn {
+  width:100%; padding:11px; background:linear-gradient(135deg,#c0000a,var(--red));
+  color:#fff; border:none; border-radius:9px;
+  font-size:13px; font-weight:700; font-family:inherit;
+  cursor:pointer; margin-top:4px;
+  box-shadow:0 6px 18px rgba(204,0,8,0.2);
+  transition:opacity 0.2s;
+}
+.am-save-btn:hover { opacity:0.88; }
+
+.toast {
+  position:fixed; bottom:24px; right:24px; z-index:500;
+  background:#10b981; color:#fff;
+  padding:10px 18px; border-radius:10px;
+  font-size:12px; font-weight:700;
+  box-shadow:0 8px 24px rgba(16,185,129,0.4);
+  transform:translateY(60px); opacity:0;
+  transition:all 0.3s; pointer-events:none;
+}
+.toast.show { transform:translateY(0); opacity:1; }
+
+/* scrollbar */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:rgba(204,0,8,0.2); border-radius:4px; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="nav-brand">
+    <div class="logo">🚛</div>
+    <div class="brand-text">
+      <span class="org">කසළ කළමනාකරණ සේවාව</span>
+      <span class="title">ROUTE MANAGER</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchPage('public')">📋 මාර්ග සූචිය</button>
+    <button class="nav-tab" onclick="switchPage('admin')">⚙️ Admin</button>
+  </div>
+  <div class="nav-right">
+    <span class="today-badge" id="todayBadge"></span>
+    <button class="admin-btn" onclick="switchPage('admin')">🔐 Admin Login</button>
+  </div>
+</nav>
+
+<!-- ══ PUBLIC PAGE ══ -->
+<div id="page-public" class="page active">
+  <div class="pub-hero">
+    <div class="hero-top">
+      <div class="hero-title">
+        <h2>වාහන මාර්ග සූචිය</h2>
+        <p>සියලු රථවාහන — සතිය පුරා කාලසටහන</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="snum" id="totalVehicles">2</div><div class="slabel">රථවාහන</div></div>
+        <div class="stat-box"><div class="snum" id="totalStaff">8</div><div class="slabel">කාර්ය මණ්ඩලය</div></div>
+        <div class="stat-box"><div class="snum">7</div><div class="slabel">දිනයන්</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <span class="filter-label">පෙරන්න:</span>
+    <button class="filter-btn active" onclick="filterByDay('all', this)">සියල්ල</button>
+    <button class="filter-btn" onclick="filterByDay('සඳුදා', this)">සඳු</button>
+    <button class="filter-btn" onclick="filterByDay('අඟහරු', this)">අඟ</button>
+    <button class="filter-btn" onclick="filterByDay('බදාදා', this)">බදා</button>
+    <button class="filter-btn" onclick="filterByDay('බ්‍රහස්පති', this)">බ්‍රහ</button>
+    <button class="filter-btn" onclick="filterByDay('සිකුරාදා', this)">සිකු</button>
+    <button class="filter-btn" onclick="filterByDay('සෙනසුරාදා', this)">සෙන</button>
+    <button class="filter-btn" onclick="filterByDay('ඉරිදා', this)">ඉරි</button>
+    <div class="search-box">
+      <span class="si">🔍</span>
+      <input type="text" id="searchInput" placeholder="රථ අංකය හෝ ස්ථානය..." oninput="searchVehicles(this.value)">
+    </div>
+  </div>
+
+  <div class="vehicles-grid" id="vehiclesGrid"></div>
+</div>
+
+<!-- ══ ADMIN PAGE ══ -->
+<div id="page-admin" class="page">
+  <!-- Login -->
+  <div class="admin-login" id="adminLogin">
+    <div class="acard">
+      <div class="acard-head">
+        <div class="aico">🔐</div>
+        <h3>Admin Login</h3>
+        <p>කළමනාකරණ පැනලයට ඇතුළු වන්න</p>
+      </div>
+      <div class="acard-body">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="loginUser" placeholder="admin">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <button class="login-btn" onclick="doLogin()">ඇතුළු වන්න →</button>
+        <div class="login-err" id="loginErr">❌ Username හෝ Password වැරදියි</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="admin-dash" id="adminDash">
+    <div class="admin-topbar">
+      <h3>⚙️ ADMIN DASHBOARD</h3>
+      <button class="logout-btn" onclick="doLogout()">🚪 Logout</button>
+    </div>
+    <div class="admin-content">
+      <div class="admin-grid">
+        <div class="admin-stat">
+          <div class="ast-icon">🚛</div>
+          <div><div class="ast-num" id="adminTotal">2</div><div class="ast-label">සම්පූර්ණ රථවාහන</div></div>
+        </div>
+        <div class="admin-stat">
+          <div class="ast-icon">👷</div>
+          <div><div class="ast-num" id="adminStaff">8</div><div class="ast-label">සේවකයන් සංඛ්‍යාව</div></div>
+        </div>
+      </div>
+
+      <div class="admin-vehicles">
+        <div class="av-head">
+          <h4>රථවාහන ලැයිස්තුව</h4>
+          <button class="add-vehicle-btn" onclick="openAddModal()">+ රථය එකතු කරන්න</button>
+        </div>
+        <table class="av-table" id="adminTable"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VEHICLE DETAIL MODAL ══ -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-icon" id="mIcon">🚛</div>
+      <div>
+        <div class="modal-plate" id="mPlate"></div>
+        <div class="modal-sub" id="mType"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-sec-title">කාර්ය මණ්ඩලය</div>
+      <div class="modal-staff-grid" id="mStaff"></div>
+      <div class="modal-sec-title" style="margin-top:14px">සතිය පුරා මාර්ග</div>
+      <div class="modal-days" id="mDays"></div>
+      <div class="modal-note">⚠ <strong style="color:#ff6b70">සටහන:</strong> කාලගුණික හා සේවා අවශ්‍යතාවයන් මත මාර්ග වෙනස් විය හැක.</div>
+      <button class="modal-dl-btn" id="mDlBtn" onclick="downloadModal()">📥 PNG Download (Facebook/WhatsApp)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADD VEHICLE MODAL ══ -->
+<div class="add-modal-overlay" id="addModal">
+  <div class="add-modal">
+    <div class="am-head">
+      <h4>🚛 රථය එකතු / සංස්කරණය කරන්න</h4>
+      <button class="am-close" onclick="closeAddModal()">✕</button>
+    </div>
+    <div class="am-body">
+      <input type="hidden" id="editId">
+      <div class="field"><label>රථ අංකය</label><input id="fPlate" placeholder="RD - 0000"></div>
+      <div class="field"><label>රථ වර්ගය</label>
+        <select id="fType">
+          <option value="ට්‍රැක්ටර් රථය">🚜 ට්‍රැක්ටර් රථය</option>
+          <option value="ලොරි රථය">🚛 ලොරි රථය</option>
+          <option value="අතින් තල්ලු කරන රථය">🛻 අතින් තල්ලු කරන රථය</option>
+        </select>
+      </div>
+      <div class="field"><label>රියදුරු නම</label><input id="fDriver" placeholder="රියදුරු නම"></div>
+      <div class="field"><label>සේවකයන් (comma separated)</label><input id="fWorkers" placeholder="නම 1, නම 2, නම 3"></div>
+      <div style="margin:14px 0 8px; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:1px;">සතිය පුරා මාර්ග</div>
+      <div id="routeFields"></div>
+      <button class="am-save-btn" onclick="saveVehicle()">💾 සුරකින්න</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+const DAYS = ['සඳුදා','අඟහරු','බදාදා','බ්‍රහස්පති','සිකුරාදා','සෙනසුරාදා','ඉරිදා'];
+const SI_DAYS = ['ඉරිදා','සඳුදා','අඟහරු','බදාදා','බ්‍රහස්පති','සිකුරාදා','සෙනසුරාදා'];
+
+let vehicles = [
+  {
+    id: 1,
+    plate: 'RD - 4335',
+    type: 'ට්‍රැක්ටර් රථය',
+    icon: '🚜',
+    driver: 'සුරේෂ් උජිත',
+    workers: ['සංජීව පුෂ්පකුමාර','චානක නිරෝෂන්','සමන් චන්ද්‍ර'],
+    schedule: [
+      { day:'සඳුදා', waste:'d', r1:'බියගම වංගුවේ සිට 226 බස් මාර්ගය, උලහිටිවල මාර්ගය, මුකලාන හංදියේ සිට දෙල්ගොඩ', r2:'උලහිටිවල මාර්ගය, මුකලාන හංදියේ සිට දෙල්ගොඩ දක්වා අතුරු මාර්ග' },
+      { day:'අඟහරු', waste:'d', r1:'ප්‍රදිපගම, කරාබුගස් හන්දිය අතුරු මාර්ග', r2:'කදුබොඩ වැව පාර, උලහිටිවල ඉතිරි අතුරු මාර්ග' },
+      { day:'බදාදා', waste:'d', r1:'ඥණමෝලි මාවත, මිහිදු මාවත, ගුණරත්න මාවත', r2:'සේනාණි ප්‍රදේශ, ආසිරි පෙදෙස, සමාදාන මාවත' },
+      { day:'බ්‍රහස්පති', waste:'d', r1:'බියගම වංගුවේ සිට 226 බස් මාර්ගය, උලහිටිවල මාර්ගය, මුකලාන හංදියේ සිට දෙල්ගොඩ', r2:'උලහිටිවල මාර්ගය, මුකලාන හංදියේ සිට දෙල්ගොඩ දක්වා අතුරු මාර්ග' },
+      { day:'සිකුරාදා', waste:'d', r1:'ප්‍රදිපගම, කරාබුගස් හන්දිය අතුරු මාර්ග', r2:'කදුබොඩ වැව පාර, උලහිටිවල ඉතිරි අතුරු මාර්ග' },
+      { day:'සෙනසුරාදා', waste:'d', r1:'ඥණමෝලි මාවත, මිහිදු මාවත, ගුණරත්න මාවත', r2:'සේනාණි ප්‍රදේශ, ආසිරි පෙදෙස, සමාදාන මාවත' },
+      { day:'ඉරිදා', waste:'', r1:'ඉහත දිනයන් හිදී අතපසු වූ මාර්ග — අවශ්‍ය පරිදි', r2:'' }
+    ]
+  },
+  {
+    id: 2,
+    plate: 'LM - 5603',
+    type: 'ලොරි රථය',
+    icon: '🚛',
+    driver: 'සමන් කුමාර',
+    workers: ['නිලන්ත රංජිත්','රුවන් ප්‍රසාද්','චමින්ද සිල්වා'],
+    schedule: [
+      { day:'සඳුදා', waste:'d', r1:'බොරලැස්ගමුව නගරය, ගල්කිස්ස පාර, හොරණ පාර', r2:'බොරලැස්ගමුව ඉතිරි, නව නගරය අතුරු මාර්ග' },
+      { day:'අඟහරු', waste:'d', r1:'කොට්ටාව පාර, මාලඹේ පාර — නිදහස් මාවත, සමෘද්ධි මාවත', r2:'කොට්ටාව ඉතිරි, නිදහස් මාවත ඉතිරි' },
+      { day:'බදාදා', waste:'d', r1:'ජයන්තිපුර, අන්දරවැව — නිදහස් මාවත, සමෘද්ධි මාවත', r2:'ජයන්තිපුර ඉතිරි, නිදහස් ඉතිරි' },
+      { day:'බ්‍රහස්පති', waste:'d', r1:'අතුරුගිරිය, නුගේගොඩ — නිදහස් මාවත', r2:'අතුරුගිරිය ඉතිරි, නිදහස් ඉතිරි' },
+      { day:'සිකුරාදා', waste:'nd', r1:'ගම්පහ පාර, කළුඅග්ගල — ශාන්ති නිවාස', r2:'ගම්පහ ඉතිරි, ශාන්ති නිවාස ඉතිරි' },
+      { day:'සෙනසුරාදා', waste:'nd', r1:'ගොඩකවෙල, කොළොන්නාව', r2:'' },
+      { day:'ඉරිදා', waste:'', r1:'ඉහත දිනයන් හිදී අතපසු වූ මාර්ග — අවශ්‍ය පරිදි', r2:'' }
+    ]
+  }
+];
+
+let currentDay = 'all';
+let searchQ = '';
+let loggedIn = false;
+let currentVehicleId = null;
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+function init() {
+  const now = new Date();
+  const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+  document.getElementById('todayBadge').textContent = now.toLocaleDateString('si-LK', opts);
+  renderGrid();
+  renderAdminTable();
+  buildRouteFields();
+}
+
+// ══════════════════════════════════════
+// PAGE SWITCH
+// ══════════════════════════════════════
+function switchPage(pg) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+pg).classList.add('active');
+  document.querySelectorAll('.nav-tab')[pg==='public'?0:1].classList.add('active');
+}
+
+// ══════════════════════════════════════
+// RENDER CARDS
+// ══════════════════════════════════════
+function getTodayRoute(v) {
+  const d = new Date().getDay();
+  const todaySi = SI_DAYS[d];
+  const s = v.schedule.find(x => x.day === todaySi);
+  if (!s) return { label: 'ඉරිදා', text: 'ඉහත දිනයන් හිදී අතපසු වූ මාර්ග' };
+  return { label: todaySi, text: s.r1 };
+}
+
+function renderGrid() {
+  const grid = document.getElementById('vehiclesGrid');
+  const filtered = vehicles.filter(v => {
+    const matchDay = currentDay === 'all' || v.schedule.some(s => s.day === currentDay);
+    const matchSearch = !searchQ || v.plate.toLowerCase().includes(searchQ) ||
+      v.driver.includes(searchQ) || v.workers.join('').includes(searchQ) ||
+      v.schedule.some(s => (s.r1+s.r2).includes(searchQ));
+    return matchDay && matchSearch;
+  });
+
+  document.getElementById('totalVehicles').textContent = vehicles.length;
+  document.getElementById('totalStaff').textContent = vehicles.reduce((a,v) => a + 1 + v.workers.length, 0);
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted);font-size:13px;">🔍 ප්‍රතිඵල හමු නොවීය</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(v => {
+    const today = getTodayRoute(v);
+    const staffHtml = [
+      `<div class="staff-tag"><span class="sr">රිය:</span>${v.driver}</div>`,
+      ...v.workers.map(w => `<div class="staff-tag">${w}</div>`)
+    ].join('');
+    return `
+    <div class="vcard" onclick="openModal(${v.id})">
+      <div class="vcard-head">
+        <div class="vcard-icon">${v.icon}</div>
+        <div>
+          <div class="vcard-id">${v.plate}</div>
+          <div class="vcard-type">${v.type}</div>
+        </div>
+        <div class="vcard-status">
+          <div class="status-dot"><div class="sdot active"></div><span style="color:#047857">සක්‍රීය</span></div>
+        </div>
+      </div>
+      <div class="vcard-staff">${staffHtml}</div>
+      <div class="vcard-schedule">
+        <div class="today-route">
+          <div class="tr-label">📍 ${today.label} — මාර්ගය</div>
+          <div class="tr-text">${today.text}</div>
+        </div>
+        <button class="view-all-btn">සතිය පුරා මාර්ග බලන්න →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════
+// FILTERS
+// ══════════════════════════════════════
+function filterByDay(day, btn) {
+  currentDay = day;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+function searchVehicles(q) {
+  searchQ = q.trim().toLowerCase();
+  renderGrid();
+}
+
+// ══════════════════════════════════════
+// DETAIL MODAL
+// ══════════════════════════════════════
+function openModal(id) {
+  const v = vehicles.find(x => x.id === id);
+  if (!v) return;
+  currentVehicleId = id;
+  document.getElementById('mIcon').textContent = v.icon;
+  document.getElementById('mPlate').textContent = v.plate;
+  document.getElementById('mType').textContent = v.type;
+
+  document.getElementById('mStaff').innerHTML = [
+    `<div class="mstaff driver"><div class="mstaff-ico d">🧑‍✈️</div><div><span class="mstaff-role dr">රියදුරු</span><span class="mstaff-name">${v.driver}</span></div></div>`,
+    ...v.workers.map(w => `<div class="mstaff"><div class="mstaff-ico w">👷</div><div><span class="mstaff-role wk">සේවකයා</span><span class="mstaff-name">${w}</span></div></div>`)
+  ].join('');
+
+  document.getElementById('mDays').innerHTML = v.schedule.map((s, i) => {
+    const isSun = s.day === 'ඉරිදා';
+    const pill = s.waste === 'd' ? '<span class="wpill d">දිරන</span>' : s.waste === 'nd' ? '<span class="wpill nd">නොදිරන</span>' : '';
+    const r2html = s.r2 ? `<div class="mrnd"><span class="mrbadge r2">2 වාරය</span><span class="mrtxt">${s.r2}</span></div>` : '';
+    return `
+    <div class="mday${isSun?' sun':''}">
+      <div class="mday-head">
+        <span class="mday-num">${String(i+1).padStart(2,'0')}</span>
+        <span class="mday-name">${s.day}</span>${pill}
+      </div>
+      <div class="mday-body">
+        <div class="mrnd"><span class="mrbadge r1">1 වාරය</span><span class="mrtxt">${s.r1}</span></div>
+        ${r2html}
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('detailModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('detailModal').classList.remove('open');
+}
+
+// ══════════════════════════════════════
+// PNG DOWNLOAD
+// ══════════════════════════════════════
+async function downloadModal() {
+  const btn = document.getElementById('mDlBtn');
+  btn.disabled = true; btn.textContent = '⏳ හදනවා...';
+  try {
+    const el = document.querySelector('.modal');
+    const canvas = await html2canvas(el, { scale:2, useCORS:true, backgroundColor:'#111827', logging:false });
+    const v = vehicles.find(x => x.id === currentVehicleId);
+    const link = document.createElement('a');
+    link.download = (v ? v.plate.replace(/\s/g,'_') : 'schedule') + '_route.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.textContent = '✅ Download වුණා!';
+    setTimeout(() => { btn.disabled=false; btn.textContent='📥 PNG Download (Facebook/WhatsApp)'; }, 3000);
+  } catch(e) { btn.disabled=false; btn.textContent='❌ Error'; }
+}
+
+// ══════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════
+function doLogin() {
+  const u = document.getElementById('loginUser').value;
+  const p = document.getElementById('loginPass').value;
+  if (u === 'admin' && p === 'admin123') {
+    loggedIn = true;
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDash').classList.add('open');
+    renderAdminTable();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+
+function doLogout() {
+  loggedIn = false;
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('adminDash').classList.remove('open');
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+}
+
+function renderAdminTable() {
+  document.getElementById('adminTotal').textContent = vehicles.length;
+  document.getElementById('adminStaff').textContent = vehicles.reduce((a,v) => a+1+v.workers.length, 0);
+  document.getElementById('adminTable').innerHTML = `
+    <thead><tr>
+      <th>රථ අංකය</th><th>වර්ගය</th><th>රියදුරු</th><th>සේවකයන්</th><th>Actions</th>
+    </tr></thead>
+    <tbody>${vehicles.map(v => `
+    <tr>
+      <td><span class="av-plate">${v.plate}</span></td>
+      <td>${v.icon} ${v.type}</td>
+      <td>${v.driver}</td>
+      <td>${v.workers.length}</td>
+      <td><div class="av-actions">
+        <button class="av-btn view" onclick="openModal(${v.id});switchPage('public')">👁 බලන්න</button>
+        <button class="av-btn edit" onclick="openEdit(${v.id})">✏️ Edit</button>
+        <button class="av-btn del" onclick="deleteVehicle(${v.id})">🗑 Delete</button>
+      </div></td>
+    </tr>`).join('')}</tbody>`;
+}
+
+function deleteVehicle(id) {
+  if (!confirm('රථය ඉවත් කරන්නද?')) return;
+  vehicles = vehicles.filter(v => v.id !== id);
+  renderGrid(); renderAdminTable();
+  showToast('✅ රථය ඉවත් කරන ලදී');
+}
+
+// ══════════════════════════════════════
+// ADD / EDIT VEHICLE
+// ══════════════════════════════════════
+function buildRouteFields() {
+  document.getElementById('routeFields').innerHTML = DAYS.map(day => `
+    <div style="margin-bottom:10px;">
+      <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">${day}</div>
+      <div class="field" style="margin-bottom:5px;">
+        <label>1 වාරය</label>
+        <textarea rows="2" id="r1_${day}" placeholder="1 වාරය මාර්ගය..."></textarea>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>2 වාරය</label>
+        <textarea rows="2" id="r2_${day}" placeholder="2 වාරය මාර්ගය..."></textarea>
+      </div>
+      <div class="field" style="margin-bottom:0;margin-top:5px;">
+        <label>කසළ වර්ගය</label>
+        <select id="wt_${day}">
+          <option value="d">දිරන</option>
+          <option value="nd">නොදිරන</option>
+          <option value="">—</option>
+        </select>
+      </div>
+    </div>`).join('<hr style="border-color:var(--border);margin:10px 0;">');
+}
+
+function openAddModal() {
+  document.getElementById('editId').value = '';
+  document.getElementById('fPlate').value = '';
+  document.getElementById('fDriver').value = '';
+  document.getElementById('fWorkers').value = '';
+  DAYS.forEach(day => {
+    document.getElementById('r1_'+day).value = '';
+    document.getElementById('r2_'+day).value = '';
+    document.getElementById('wt_'+day).value = 'd';
+  });
+  document.getElementById('addModal').classList.add('open');
+}
+
+function openEdit(id) {
+  const v = vehicles.find(x => x.id === id);
+  if (!v) return;
+  document.getElementById('editId').value = id;
+  document.getElementById('fPlate').value = v.plate;
+  document.getElementById('fType').value = v.type;
+  document.getElementById('fDriver').value = v.driver;
+  document.getElementById('fWorkers').value = v.workers.join(', ');
+  DAYS.forEach(day => {
+    const s = v.schedule.find(x => x.day === day) || {};
+    document.getElementById('r1_'+day).value = s.r1 || '';
+    document.getElementById('r2_'+day).value = s.r2 || '';
+    document.getElementById('wt_'+day).value = s.waste || 'd';
+  });
+  document.getElementById('addModal').classList.add('open');
+}
+
+function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
+
+function saveVehicle() {
+  const editId = document.getElementById('editId').value;
+  const plate = document.getElementById('fPlate').value.trim();
+  const type = document.getElementById('fType').value;
+  const driver = document.getElementById('fDriver').value.trim();
+  const workers = document.getElementById('fWorkers').value.split(',').map(w=>w.trim()).filter(Boolean);
+  if (!plate || !driver) { alert('රථ අංකය සහ රියදුරු නම අවශ්‍යයි'); return; }
+
+  const icons = { 'ට්‍රැක්ටර් රථය':'🚜', 'ලොරි රථය':'🚛', 'අතින් තල්ලු කරන රථය':'🛻' };
+  const schedule = DAYS.map(day => ({
+    day, waste: document.getElementById('wt_'+day).value,
+    r1: document.getElementById('r1_'+day).value.trim(),
+    r2: document.getElementById('r2_'+day).value.trim()
+  }));
+
+  if (editId) {
+    const idx = vehicles.findIndex(v => v.id == editId);
+    if (idx > -1) vehicles[idx] = { ...vehicles[idx], plate, type, icon: icons[type]||'🚛', driver, workers, schedule };
+    showToast('✅ රථය යාවත්කාලීන කරන ලදී');
+  } else {
+    const newId = Math.max(...vehicles.map(v=>v.id), 0) + 1;
+    vehicles.push({ id:newId, plate, type, icon:icons[type]||'🚛', driver, workers, schedule });
+    showToast('✅ නව රථය එකතු කරන ලදී');
+  }
+
+  renderGrid(); renderAdminTable(); closeAddModal();
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// close modals on overlay click
+document.getElementById('detailModal').addEventListener('click', function(e) { if(e.target===this) closeModal(); });
+document.getElementById('addModal').addEventListener('click', function(e) { if(e.target===this) closeAddModal(); });
+
+init();
+</script>
+</body>
+</html>
